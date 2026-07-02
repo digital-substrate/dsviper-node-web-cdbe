@@ -1,0 +1,37 @@
+{
+  "name": "@digitalsubstrate/dsviper-web-cdbe",
+  "version": "0.1.0",
+  "description": "A Node/Express web application that demonstrates how to build a Commit Database Editor on top of @digitalsubstrate/dsviper — pure HTML5, no client JavaScript. The Node twin of the Python web-cdbe reference app.",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "start": "node bin/server.mjs",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "express": ">=4.19"
+  },
+  "peerDependencies": {
+    "@digitalsubstrate/dsviper": ">=1.2.3"
+  },
+  "keywords": [
+    "dsviper",
+    "viper",
+    "cdbe",
+    "commit-database",
+    "express",
+    "reference-app"
+  ],
+  "homepage": "https://github.com/digital-substrate/dsviper-node-web-cdbe#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/digital-substrate/dsviper-node-web-cdbe.git"
+  },
+  "bugs": {
+    "url": "https://github.com/digital-substrate/dsviper-node-web-cdbe/issues"
+  },
+  "license": "MIT"
+}
