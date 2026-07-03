@@ -1,5 +1,5 @@
 // Renders a list of DocumentNode into the collapsible HTML tree — the Node twin of
-// html_documents_renderer.py. Exercises the N_Viper read surface end to end: DocumentNode
+// html_documents_renderer.py. Exercises the dsviper read surface end to end: DocumentNode
 // traversal + predicates, value casts (ValueBool/ValueEnumeration/ValueKey), Html.type(),
 // KeyNamer.smartName(), and the Path prefix test.
 import * as R from './html_renderer.mjs';

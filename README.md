@@ -3,7 +3,7 @@
 A Node/[Express](https://expressjs.com/) web application that demonstrates how to build a
 **Commit Database Editor** on top of [`@digitalsubstrate/dsviper`](https://www.npmjs.com/package/@digitalsubstrate/dsviper)
 — pure HTML5, no client JavaScript. It is the Node twin of the Python `web-cdbe` reference app,
-and doubles as a real-consumer validation of the N_Viper read **and** write surface (commit-state
+and doubles as a real-consumer validation of the dsviper read **and** write surface (commit-state
 browsing, `DocumentNode` rendering, and an in-place edit that commits a mutation back).
 
 ## Prerequisites
