@@ -15,7 +15,7 @@
     "express": ">=4.19"
   },
   "peerDependencies": {
-    "@digitalsubstrate/dsviper": ">=1.2.8"
+    "@digitalsubstrate/dsviper": ">=1.2.8 <2"
   },
   "keywords": [
     "dsviper",

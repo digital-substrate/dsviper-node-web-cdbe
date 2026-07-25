@@ -47,3 +47,11 @@ database (`CommitMutableState` → `commitMutations`) and redirects to the edite
 
 This is a **reference app**, cloned and run — not published to npm. It ports the headless web
 surface of the Python `web-cdbe`; the underlying binding is consumed as a peer dependency.
+
+## Runtime dependency
+
+At runtime, this project depends on the `@digitalsubstrate/dsviper` package
+(distributed on npm), which is **proprietary** (`license` field
+`LicenseRef-DigitalSubstrate-Commercial-1.2`). See
+[https://www.npmjs.com/package/@digitalsubstrate/dsviper](https://www.npmjs.com/package/@digitalsubstrate/dsviper)
+for the package's licensing posture and contact information.
