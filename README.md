@@ -1,8 +1,8 @@
-# dsviper-web-cdbe (Node)
+# dsviper-node-web-cdbe
 
 A Node/[Express](https://expressjs.com/) web application that demonstrates how to build a
 **Commit Database Editor** on top of [`@digitalsubstrate/dsviper`](https://www.npmjs.com/package/@digitalsubstrate/dsviper)
-— pure HTML5, no client JavaScript. It is the Node twin of the Python `web-cdbe` reference app,
+— pure HTML5, no client JavaScript. It is the Node twin of the Python `dsviper-web-cdbe` reference app,
 and doubles as a real-consumer validation of the dsviper read **and** write surface (commit-state
 browsing, `DocumentNode` rendering, and an in-place edit that commits a mutation back).
 
@@ -46,7 +46,7 @@ database (`CommitMutableState` → `commitMutations`) and redirects to the edite
 ## Scope
 
 This is a **reference app**, cloned and run — not published to npm. It ports the headless web
-surface of the Python `web-cdbe`; the underlying binding is consumed as a peer dependency.
+surface of the Python `dsviper-web-cdbe`; the underlying binding is consumed as a peer dependency.
 
 ## Runtime dependency
 

@@ -1,7 +1,7 @@
 {
   "name": "@digitalsubstrate/dsviper-web-cdbe",
   "version": "0.1.0",
-  "description": "A Node/Express web application that demonstrates how to build a Commit Database Editor on top of @digitalsubstrate/dsviper — pure HTML5, no client JavaScript. The Node twin of the Python web-cdbe reference app.",
+  "description": "A Node/Express web application that demonstrates how to build a Commit Database Editor on top of @digitalsubstrate/dsviper — pure HTML5, no client JavaScript. The Node twin of the Python dsviper-web-cdbe reference app.",
   "type": "module",
   "private": true,
   "scripts": {

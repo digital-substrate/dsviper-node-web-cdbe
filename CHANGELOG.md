@@ -1,4 +1,4 @@
-# Changelog — dsviper-web-cdbe (Node)
+# Changelog — dsviper-node-web-cdbe
 
 All notable changes to this reference app. Format: [Keep a Changelog](https://keepachangelog.com/),
 [SemVer](https://semver.org/).
@@ -7,7 +7,7 @@ All notable changes to this reference app. Format: [Keep a Changelog](https://ke
 
 ### Added
 
-- Initial Node/Express port of the Python `web-cdbe` reference app, over `@digitalsubstrate/dsviper`.
+- Initial Node/Express port of the Python `dsviper-web-cdbe` reference app, over `@digitalsubstrate/dsviper`.
   Pure HTML5, no client JavaScript.
 - **Abstractions** view (`/`) — the database's concepts, clubs and any-concept, sorted by
   representation, each linking to its keys.
