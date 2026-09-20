@@ -4,3 +4,7 @@ database.link
 *.graph
 .DS_Store
 .idea/
+
+# Claude Code — local only, not for distribution
+CLAUDE.md
+.claude/
