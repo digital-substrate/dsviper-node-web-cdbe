@@ -6,9 +6,19 @@ import * as R from './html_renderer.mjs';
 import { urls } from './urls.mjs';
 import dsviper from './dsviper.mjs';
 
+/** @import * as V from '@digitalsubstrate/dsviper' */
+
 const { Html, ValueKey, ValueEnumeration, ValueBool } = dsviper;
 
 export class HtmlDocumentsRenderer {
+    /**
+     * @param {V.DocumentNode[]} documentNodes
+     * @param {V.ValueUUId} abstractionRuntimeId
+     * @param {V.KeyNamer} keyNamer
+     * @param {V.AttachmentGetting} attachmentGetting
+     * @param {V.PathConst | null} [path]
+     * @param {boolean} [showType]
+     */
     constructor(documentNodes, abstractionRuntimeId, keyNamer, attachmentGetting, path = null, showType = false) {
         this.documentNodes = documentNodes;
         this.abstractionRuntimeId = abstractionRuntimeId;
@@ -16,16 +26,23 @@ export class HtmlDocumentsRenderer {
         this.attachmentGetting = attachmentGetting;
         this.path = path;
         this.showType = showType;
+        /** @type {string[]} */
         this._io = [];
     }
 
+    /** @returns {string} */
     html() {
         for (const node of this.documentNodes) this.renderNode(node, 0);
         return this._io.join('');
     }
 
+    /** @param {string} content */
     write(content) { this._io.push(content); }
 
+    /**
+     * @param {V.DocumentNode} node
+     * @param {number} level
+     */
     renderDetails(node, level) {
         const open = this.isOpen(node, level) ? 'open' : '';
         this.write(`<details ${open} id="${node.uuid().encoded()}">`);
@@ -46,11 +63,16 @@ export class HtmlDocumentsRenderer {
         this.write('</details>');
     }
 
+    /**
+     * @param {V.DocumentNode} node
+     * @param {number} level
+     */
     renderNode(node, level) {
         if (node.isExpandable()) this.renderDetails(node, level);
         else this.renderValue(node);
     }
 
+    /** @param {V.DocumentNode} node */
     renderValue(node) {
         this.write('<div>');
         this.write(`${node.stringComponent()}`);
@@ -87,11 +109,13 @@ export class HtmlDocumentsRenderer {
         this.write('</div>');
     }
 
+    /** @param {V.DocumentNode} node */
     renderValueBoolean(node) {
         const checked = ValueBool.cast(node.value()).encoded() ? 'checked' : '';
         this.write(`<input id="${node.uuid().encoded()}" name="value" type="checkbox" ${checked}/>`);
     }
 
+    /** @param {V.DocumentNode} node */
     renderValueEnumeration(node) {
         const v = ValueEnumeration.cast(node.value());
         this.renderAssignment();
@@ -108,10 +132,16 @@ export class HtmlDocumentsRenderer {
         this.write(R.sp());
     }
 
+    /**
+     * @param {V.DocumentNode} node
+     * @param {number | bigint} rMin
+     * @param {number | bigint} rMax
+     */
     renderValueIntegerWithRange(node, rMin, rMax) {
         this.write(`<input id="${node.uuid().encoded()}" type="number" name="value" value="${node.stringValue()}" class="numeric" min="${rMin}"  max="${rMax}" required/>`);
     }
 
+    /** @param {V.DocumentNode} node */
     renderValueInteger(node) {
         if (node.isUint8()) this.renderValueIntegerWithRange(node, 0, 255);
         else if (node.isUint16()) this.renderValueIntegerWithRange(node, 0, 65536);
@@ -123,16 +153,22 @@ export class HtmlDocumentsRenderer {
         else if (node.isInt64()) this.renderValueIntegerWithRange(node, -9223372036854775808n, 9223372036854775807n);
     }
 
+    /** @param {V.DocumentNode} node */
     renderValueReal(node) {
         this.renderAssignment();
         this.write(`<input id="${node.uuid().encoded()}" type="text" name="value" value="${node.stringValue()}" required class="numeric"/>`);
     }
 
+    /** @param {V.DocumentNode} node */
     renderValueString(node) {
         this.renderAssignment();
         this.write(`<input id="${node.uuid().encoded()}" type="text" name="value" value="${node.stringValue()}" required class="string"/>`);
     }
 
+    /**
+     * @param {V.DocumentNode} node
+     * @returns {string}
+     */
     renderRepresentation(node) {
         const v = node.value();
         if (node.isBoolean()) return R.keyword(v.representation());
@@ -145,6 +181,10 @@ export class HtmlDocumentsRenderer {
         return node.stringValue();
     }
 
+    /**
+     * @param {V.DocumentNode} node
+     * @returns {string}
+     */
     renderKey(node) {
         const key = ValueKey.cast(node.value());
         const url = urls.documents(
@@ -158,12 +198,18 @@ export class HtmlDocumentsRenderer {
         return result;
     }
 
+    /** @param {V.DocumentNode} node */
     renderType(node) {
         this.write(R.op(':'));
         this.write(R.sp());
         this.write(Html.type(node.value().type()));
     }
 
+    /**
+     * @param {V.DocumentNode} node
+     * @param {number} level
+     * @returns {boolean}
+     */
     isOpen(node, level) {
         if (level === 0) return true;
         if (this.path) return this.path.hasPrefix(node.path());

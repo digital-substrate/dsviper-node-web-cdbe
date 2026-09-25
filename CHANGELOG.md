@@ -5,6 +5,11 @@ All notable changes to this reference app. Format: [Keep a Changelog](https://ke
 
 ## [Unreleased]
 
+### Changed
+
+- **Typed against the binding's declarations.** `npm run typecheck` runs TypeScript over the
+  package's `.mjs` through JSDoc; no call into the binding is made on an untyped receiver.
+
 ### Added
 
 - Initial Node/Express port of the Python `dsviper-web-cdbe` reference app, over `@digitalsubstrate/dsviper`.

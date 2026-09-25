@@ -17,6 +17,9 @@ exact route, and (ideally) a small database that reproduces the problem.
    `src/html_documents_renderer.mjs` and `bin/server.mjs` touch `@digitalsubstrate/dsviper`.
 3. Add tests under `test/` with the built-in `node:test` runner; run `npm test`. The pure tests
    need no binding; the request handlers are validated by running the app against a real database.
+   Run `npm run typecheck` too: TypeScript checks every call into the binding against its
+   declarations, in plain `.mjs` through JSDoc. A call on an untyped receiver is checked for
+   nothing, so type what you add.
 
 ## Design notes
 

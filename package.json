@@ -6,7 +6,8 @@
   "private": true,
   "scripts": {
     "start": "node bin/server.mjs",
-    "test": "node --test"
+    "test": "node --test",
+    "typecheck": "tsc -p tsconfig.json"
   },
   "engines": {
     "node": ">=24"
@@ -33,5 +34,9 @@
   "bugs": {
     "url": "https://github.com/digital-substrate/dsviper-node-web-cdbe/issues"
   },
-  "license": "MIT"
+  "license": "MIT",
+  "devDependencies": {
+    "@types/node": "^26.6.2",
+    "typescript": "^6.0.3"
+  }
 }

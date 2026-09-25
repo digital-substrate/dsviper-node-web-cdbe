@@ -3,6 +3,14 @@
 // stylesheet is served by the express.static mount at /static.
 import { urls } from './urls.mjs';
 
+/**
+ * What the abstractions page reads of a type - a binding Type satisfies it. Kept structural
+ * so the views stay binding-free and testable with a plain object.
+ * @typedef {{ runtimeId(): { encoded(): string }, representation(): string }} Abstraction
+ */
+/** @typedef {{ conceptRuntimeId: string, instanceId: string, name: string }} KeyRow */
+
+/** @type {(title: string, body: string) => string} */
 const page = (title, body) => `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -16,6 +24,10 @@ ${body}
 </html>`;
 
 // abstractions.html — the database's concepts / clubs / any-concept, each linking to its keys.
+/**
+ * @param {Abstraction[]} types
+ * @returns {string}
+ */
 export function abstractionsPage(types) {
     const rows = types.map((t) =>
         `    <tr>
@@ -35,6 +47,12 @@ ${rows}
 }
 
 // keys.html — the instance keys of one abstraction, each linking to its documents.
+/**
+ * @param {string} name
+ * @param {string} abstractionRuntimeId
+ * @param {KeyRow[]} keys
+ * @returns {string}
+ */
 export function keysPage(name, abstractionRuntimeId, keys) {
     const rows = keys.map((k) =>
         `    <tr>
@@ -58,6 +76,11 @@ ${rows}
 }
 
 // documents.html — the collapsible document tree (content is pre-rendered HTML), plus nav.
+/**
+ * @param {string} abstractionRuntimeId
+ * @param {string} content
+ * @returns {string}
+ */
 export function documentsPage(abstractionRuntimeId, content) {
     return page('Documents', `<h2>Attached Documents</h2>
 <div class="details_indent">
