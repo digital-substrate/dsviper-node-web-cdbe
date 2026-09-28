@@ -7,6 +7,8 @@ All notable changes to this reference app. Format: [Keep a Changelog](https://ke
 
 ### Changed
 
+- **Requires `@digitalsubstrate/dsviper` >= 1.2.13,** the release whose declarations the
+  package is typed against, and the first to return id sets as `ValueSet`.
 - **Typed against the binding's declarations.** `npm run typecheck` runs TypeScript over the
   package's `.mjs` through JSDoc; no call into the binding is made on an untyped receiver.
 
@@ -28,4 +30,4 @@ All notable changes to this reference app. Format: [Keep a Changelog](https://ke
 ### Requirements
 
 - Node.js >= 22; `express` >= 4.19.
-- `@digitalsubstrate/dsviper` >= 1.2.3 (commit-state read + `DocumentNode` + the mutate/commit path).
+- `@digitalsubstrate/dsviper` >= 1.2.13.

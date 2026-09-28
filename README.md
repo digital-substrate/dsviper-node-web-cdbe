@@ -9,7 +9,7 @@ browsing, `DocumentNode` rendering, and an in-place edit that commits a mutation
 ## Prerequisites
 
 - Node.js >= 22
-- `@digitalsubstrate/dsviper` >= 1.2.3 (the Node binding)
+- `@digitalsubstrate/dsviper` >= 1.2.13 (the Node binding)
 - A Viper commit database (`.rapmc` or equivalent) to point the server at
 
 ## Install

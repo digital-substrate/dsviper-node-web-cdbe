@@ -24,7 +24,7 @@ jobs:
         with:
           node-version: ${{ matrix.node }}
 
-      # express is a real dependency; the peer binding (@digitalsubstrate/dsviper >= 1.2.3) is not
+      # express is a real dependency; the peer binding (@digitalsubstrate/dsviper >= 1.2.13) is not
       # installed here (--legacy-peer-deps) because the pure tests — html_renderer / urls / views —
       # don't need it. The binding-driven request handlers are validated by running the app against
       # a real commit database, which CI has no fixture for.
